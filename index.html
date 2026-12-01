@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Painel de Monitoramento | UniAmérica Descomplica</title>
+    <title>Painel de Campanha | UniAmérica Descomplica</title>
     
-    <!-- Fontes da Campanha -->
+    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,79 +57,57 @@
             text-transform: uppercase;
         }
 
-        main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 56px; }
+        main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 56px; }
         
         /* Tipografia */
         h1 { font-family: 'Anton', sans-serif; font-size: 36px; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 1px; }
-        h2 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: .08em; margin: 34px 0 12px; display: flex; align-items: center; gap: 10px; color: var(--preto); border-bottom: 2px solid var(--cinza-borda); padding-bottom: 8px;}
+        h2 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: .08em; margin: 20px 0 12px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--cinza-borda); padding-bottom: 8px;}
         h3 { margin: 0 0 10px 0; font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 1px;}
-        .sub { color: var(--cinza-texto); font-size: 15px; margin: 0 0 14px; }
+        h4 { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--preto); margin-bottom: 5px;}
+        .sub { color: var(--cinza-texto); font-size: 15px; margin: 0 0 20px; }
         
-        .tag {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 24px; height: 24px; border-radius: 50%;
-            background: var(--verde); color: var(--preto);
-            font-size: 14px; font-weight: 800; flex: none;
-        }
+        /* Abas de Navegação */
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; border-bottom: 2px solid var(--cinza-borda); padding-bottom: 10px;}
+        .tab-btn { background: var(--branco); border: 1px solid var(--cinza-borda); padding: 10px 15px; border-radius: 8px; cursor: pointer; font-family: 'Bebas Neue'; font-size: 18px; transition: 0.2s; color: var(--cinza-texto);}
+        .tab-btn:hover { border-color: var(--preto); color: var(--preto); }
+        .tab-btn.active { background: var(--preto); color: var(--branco); border-color: var(--preto); }
+        
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Layout de Blocos */
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-        /* Cards */
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--cinza-borda);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-        }
-
-        /* Tabelas */
-        .tw { overflow-x: auto; border-radius: 8px; border: 1px solid var(--cinza-borda); }
-        table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--card-bg); }
+        /* Cards e Tabelas */
+        .card { background: var(--card-bg); border: 1px solid var(--cinza-borda); border-radius: 12px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); margin-bottom: 20px;}
+        
+        .tw { overflow-x: auto; border-radius: 8px; border: 1px solid var(--cinza-borda); margin-bottom: 10px;}
+        table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--card-bg); min-width: 600px; }
         th { background: var(--preto); color: var(--branco); text-align: left; padding: 12px 14px; font-family: 'Bebas Neue'; font-size: 16px; letter-spacing: 1px; font-weight: normal;}
         td { padding: 12px 14px; border-bottom: 1px solid var(--cinza-borda); vertical-align: top; line-height: 1.4;}
         tr:nth-child(even) td { background: #FAFAFA; }
-        td strong { color: var(--preto); font-weight: 600;}
-
-        /* Alertas */
-        .alert { border-left: 5px solid var(--laranja); background: var(--laranja-bg); border-radius: 8px; padding: 14px; margin-bottom: 10px; font-size: 13px;}
-        .alert b { display: block; margin-bottom: 4px; font-family: 'Bebas Neue'; font-size: 18px; letter-spacing: 0.5px; color: var(--laranja);}
         
-        .alert-verde { border-left: 5px solid var(--verde); background: rgba(0, 212, 126, 0.1); border-radius: 8px; padding: 14px; margin-bottom: 10px; font-size: 13px;}
-        .alert-verde b { display: block; margin-bottom: 4px; font-family: 'Bebas Neue'; font-size: 18px; letter-spacing: 0.5px; color: var(--verde-escuro);}
-
         /* Pílulas PESO */
-        .peso-pill {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-            margin-right: 4px;
-            margin-bottom: 4px;
-            color: #fff;
-        }
+        .peso-pill { display: inline-block; padding: 3px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; color: #fff; margin-right: 4px; }
         .p-paid { background-color: #E67E22; }
         .p-earned { background-color: #3498DB; }
         .p-shared { background-color: #9B59B6; }
         .p-owned { background-color: #2ECC71; }
 
-        /* Citação */
-        blockquote {
-            border-left: 4px solid var(--preto);
-            padding-left: 15px;
-            margin: 15px 0;
-            font-style: italic;
-            color: var(--preto);
-            font-weight: 500;
-            font-size: 14px;
-        }
+        /* Alertas */
+        .alert { border-left: 5px solid var(--laranja); background: var(--laranja-bg); border-radius: 8px; padding: 14px; margin-bottom: 10px; font-size: 13px;}
+        .alert-verde { border-left: 5px solid var(--verde); background: rgba(0, 212, 126, 0.1); border-radius: 8px; padding: 14px; margin-bottom: 10px; font-size: 13px;}
 
-        /* Rodapé */
+        /* Galeria de Peças */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-top: 15px; }
+        .piece-card { background: var(--card-bg); border: 1px solid var(--cinza-borda); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .piece-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--cinza-borda); }
+        .piece-info { padding: 15px; font-size: 12px; }
+        .piece-info p { margin: 0; line-height: 1.6; color: var(--cinza-texto); }
+        .piece-info strong { color: var(--preto); }
+
         footer { font-size: 12px; color: var(--cinza-texto); margin-top: 40px; border-top: 1px solid var(--cinza-borda); padding-top: 20px; text-align: center;}
+        
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     </style>
 </head>
 <body>
@@ -137,158 +115,390 @@
     <div class="top">
         <div style="display: flex; align-items: center; gap: 15px;">
             <span style="font-family: 'Anton'; font-size: 24px; color: var(--branco); letter-spacing: 1px;">Uni<span style="color:var(--verde)">América</span></span>
-            <span class="t">Descomplica · Painel de Monitoramento</span>
+            <span class="t">Descomplica · Painel de Apresentação</span>
         </div>
     </div>
-    <div class="fict">Dados baseados na Entrega 03 · Sem números fictícios</div>
+    <div class="fict">Projeto 4 · Entrega Final Integrada</div>
 
     <main>
-        <h1>Painel de Monitoramento</h1>
-        <p class="sub">Campanha de marca institucional · Metodologia Ativa</p>
+        <h1>Painel de Campanha</h1>
+        <p class="sub">Do Conceito ao Mundo: Seu futuro já está em prática.</p>
 
-        <!-- 1. Objetivo e KPI Principal -->
-        <h2><span class="tag">1</span> Objetivo de Marca e KPI Principal</h2>
-        <div class="card" style="margin-bottom: 20px;">
-            <div class="tw">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Fase</th>
-                            <th>Objetivo de Marca</th>
-                            <th>KPI Principal</th>
-                            <th>Quadrante PESO</th>
-                            <th>Frequência</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Campanha completa</strong><br>Dez a Fev</td>
-                            <td>Fortalecer a associação espontânea da UniAmérica ao aprendizado por projetos, por meio da compreensão e da experiência com a metodologia ativa.</td>
-                            <td>Variação, em pontos percentuais, da associação espontânea da UniAmérica ao aprendizado por projetos (pré e pós-campanha).</td>
-                            <td>
-                                <span class="peso-pill p-paid">Paid</span>
-                                <span class="peso-pill p-earned">Earned</span>
-                                <span class="peso-pill p-shared">Shared</span>
-                                <span class="peso-pill p-owned">Owned</span><br>
-                                <small style="color: var(--cinza-texto); margin-top: 4px; display: block;">A pesquisa do KPI é conduzida pela equipe (Owned).</small>
-                            </td>
-                            <td>KPI: pré-campanha e após o reforço.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <!-- NAVEGAÇÃO -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('tatico')">1. Plano Tático & Cronograma</button>
+            <button class="tab-btn" onclick="openTab('pecas')">2. Galeria de Peças</button>
+            <button class="tab-btn" onclick="openTab('kpis')">3. KPIs e Metodologia</button>
+            <button class="tab-btn" onclick="openTab('painel')">4. Painel (Item 7)</button>
+            <button class="tab-btn" onclick="openTab('regras')">5. Regras de Decisão (Item 8)</button>
+            <button class="tab-btn" onclick="openTab('fontes')">6. IA e Fontes</button>
         </div>
 
-        <!-- 2. Métricas de Apoio -->
-        <h2><span class="tag">2</span> Métricas de Apoio por Fase</h2>
-        <p class="sub">Dados operacionais que ajudam a interpretar os resultados do indicador principal; não representam novos KPIs de marca.</p>
-        
-        <div class="card">
-            <div class="tw">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Fase</th>
-                            <th>Métricas de Apoio</th>
-                            <th>Canais e Fontes</th>
-                            <th>Frequência</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Expectativa</strong></td>
-                            <td>Alcance, frequência dos anúncios, visualizações completas do teaser e acessos por QR Code.</td>
-                            <td><span class="peso-pill p-paid">Paid</span> / <span class="peso-pill p-shared">Shared</span> | Meta Ads, TikTok Ads e relatórios dos links rastreados.</td>
-                            <td>Semanal; pesquisa inicial antes da divulgação.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Lançamento</strong></td>
-                            <td>Menções à metodologia, comentários qualificados, compartilhamentos e salvamentos do manifesto.</td>
-                            <td><span class="peso-pill p-paid">Paid</span> / <span class="peso-pill p-shared">Shared</span> / <span class="peso-pill p-owned">Owned</span> | Relatórios de anúncios, Instagram e TikTok Insights.</td>
-                            <td>Semanal (mídia) e quinzenal (interações).</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sustentação</strong></td>
-                            <td>Participantes únicos, taxa de conclusão do desafio, tempo de permanência, depoimentos, matérias regionais e interações nos Stories.</td>
-                            <td><span class="peso-pill p-earned">Earned</span> / <span class="peso-pill p-shared">Shared</span> / <span class="peso-pill p-owned">Owned</span> | Fichas de campo, Instagram e TikTok Insights, clipping.</td>
-                            <td>Registro diário nos 4 dias de visita; consolidação semanal.</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Reforço</strong></td>
-                            <td>Acessos ao site, visitas à página de Projetos Integradores, tempo médio na página e buscas orgânicas pelo nome da instituição.</td>
-                            <td><span class="peso-pill p-owned">Owned</span> / <span class="peso-pill p-earned">Earned</span> | Google Analytics, Search Console e pesquisa pós-campanha.</td>
-                            <td>Semanal; pesquisa final após o reforço.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="alert-verde" style="margin-top: 20px;">
-            <b>Observação Importante</b>
-            Os resultados de cada canal dependem do acesso aos relatórios e da configuração prévia dos instrumentos de coleta.
-        </div>
-
-        <!-- 3. Metodologia e Cálculo -->
-        <h2><span class="tag">3</span> Metodologia e Cálculo</h2>
-        <div class="grid-2">
+        <!-- ========================================== -->
+        <!-- ABA 1: PLANO TÁTICO E CRONOGRAMA           -->
+        <!-- ========================================== -->
+        <div id="tatico" class="tab-content active">
+            <h2>Plano Tático por Fase</h2>
             <div class="card">
-                <h3>Como o KPI será calculado</h3>
-                <p style="font-size: 13px; margin-bottom: 15px;">A pesquisa de associação espontânea será aplicada antes do início da divulgação e depois da fase de reforço, com a mesma pergunta aberta e os mesmos critérios de classificação. A coleta será realizada nas duas escolas participantes.</p>
-                
-                <p style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pergunta de pesquisa:</p>
-                <blockquote>
-                    "Quando você pensa em uma aula da UniAmérica, o que imagina que o aluno faz?"
-                </blockquote>
-
-                <p style="font-size: 13px; margin-bottom: 15px;">A avaliação compara os mesmos estudantes, identificados por código anônimo. Serão consideradas associações positivas as respostas que mencionarem desenvolver Projetos Integradores ou investigar e testar soluções para problemas. Referências genéricas à "prática" não bastam, isoladamente. Respostas "não sei" ou sem associação permanecem no denominador.</p>
-
-                <div class="alert">
-                    <b>Fórmula da Variação do KPI (p.p.)</b>
-                    Associação espontânea final (%) – associação espontânea inicial (%)
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr><th>Fase</th><th>Como contribui para a evolução</th><th>O que será mostrado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Expectativa</strong></td><td>Gera a dúvida e o reconhecimento do problema ("Será que estou fazendo a escolha certa?").</td><td>Pergunta central, teaser, outdoor, carrossel e Stories.</td></tr>
+                            <tr><td><strong>Lançamento</strong></td><td>Apresenta a metodologia e a solução prática da UniAmérica, ampliando o alcance.</td><td>Manifesto, vídeos, rádio, anúncios e banners.</td></tr>
+                            <tr><td><strong>Sustentação</strong></td><td>Comprova a teoria na prática, levando a experiência para perto do aluno e das famílias.</td><td>Projetos reais, estandes nas escolas e influenciadores locais.</td></tr>
+                            <tr><td><strong>Reforço</strong></td><td>Consolida a lembrança da marca e traz a prova social de quem vivenciou a ação.</td><td>Relatos das visitas, Reels finais e aprofundamento no site.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
-                <p style="font-size: 13px; margin-top: 10px; color: var(--cinza-texto);">
-                    Em cada aplicação: associação espontânea (%) = respostas positivas ÷ total de estudantes com respostas pareadas nas duas aplicações × 100. O KPI é a diferença entre os percentuais final e inicial. Resultados restritos ao grupo pesquisado; sem generalização para a região.
-                </p>
             </div>
 
+            <h2>Cronograma de Execução (12 Semanas)</h2>
             <div class="card">
-                <h3>Justificativa da escolha</h3>
-                <p style="font-size: 13px; margin-bottom: 15px;">A campanha procura fazer com que os estudantes associem a UniAmérica ao aprendizado por projetos. Por isso, o KPI principal mede a mudança dessa associação espontânea entre o início e o encerramento da comunicação. A pesquisa permite verificar se a ideia aparece nas respostas dos estudantes sem que a metodologia seja apresentada previamente.</p>
-                
-                <p style="font-size: 13px; margin-bottom: 15px;">A escolha está ligada ao fio condutor "O que você quer provar?": a campanha apresenta projetos, experiências e relatos que tornam visível o aprendizado. Alcance, interações, participação no estande e visitas ao site ajudam a entender o contato do público com as ações, mas, isoladamente, não comprovam uma mudança de percepção.</p>
-                
-                <div class="alert">
-                    <b>Atenção</b>
-                    Não serão usados leads ou matrículas como KPIs porque a proposta é de construção de marca, e esses resultados dependem também de mensalidades, bolsas e decisões individuais. Curtidas, seguidores e visualizações podem ser acompanhados como métricas de apoio, nunca como indicador principal. Esta entrega não estabelece metas numéricas nem benchmarks.
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr><th>Semana</th><th>Datas</th><th>Ação Principal</th><th>Peças Relacionadas</th><th>Responsável</th><th>Verba</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>S1 e S2</strong></td><td>01/12 a 13/12</td><td>Expectativa / Teaser</td><td>Outdoor, carrossel manifesto, enquetes.</td><td>Emilly e Mídia</td><td>R$ 10.000</td></tr>
+                            <tr><td><strong>S3 a S5</strong></td><td>14/12 a 03/01</td><td>Lançamento (Awareness)</td><td>Vídeo manifesto 60s, cortes Meta/TikTok, banners.</td><td>Emilly e Mídia</td><td>R$ 25.000</td></tr>
+                            <tr><td><strong>S6 e S7</strong></td><td>04/01 a 17/01</td><td>Lançamento (Famílias)</td><td>Spot de rádio, pauta de entrevista, release.</td><td>Emilly e RP</td><td>R$ 15.000</td></tr>
+                            <tr><td><strong>S8 a S10</strong></td><td>18/01 a 07/02</td><td>Sustentação (Engajamento)</td><td>Stories com alunos, agendamento das escolas.</td><td>Emilly e Equipe</td><td>R$ 5.000</td></tr>
+                            <tr><td><strong>S11</strong></td><td>16/02 a 19/02</td><td>Sustentação (Prova)</td><td>Estande em 2 escolas, cobertura de criadores.</td><td>Emilly e Criadores</td><td>R$ 20.000</td></tr>
+                            <tr><td><strong>S12</strong></td><td>22/02 a 28/02</td><td>Reforço</td><td>4 Reels, impulsionamento, carrossel de síntese.</td><td>Emilly e Mídia</td><td>R$ 25.000</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
 
-        <!-- 4. Declarações -->
-        <h2><span class="tag">4</span> Declarações e Fontes</h2>
-        <div class="grid-2">
-            <div class="card">
-                <h3>Declaração de uso de Inteligência Artificial</h3>
-                <p style="font-size: 13px;">
-                    <strong>Ferramentas:</strong> ChatGPT (OpenAI) e Gemini (Google), conforme informado pelas integrantes.<br><br>
-                    Apoiaram a revisão dos textos, a organização da tabela, o agrupamento das métricas de apoio por fase e quadrante PESO e a conferência de coerência entre as entregas. A definição do objetivo, a escolha do KPI e as decisões de pesquisa e de conteúdo cabem ao grupo.
-                </p>
+        <!-- ========================================== -->
+        <!-- ABA 2: GALERIA DE PEÇAS (EMILLY)           -->
+        <!-- ========================================== -->
+        <div id="pecas" class="tab-content">
+            <h2>Galeria de Peças e Materiais</h2>
+            <p class="sub">Peças visuais da campanha, organizadas conforme as exigências do plano de mídia.</p>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>Identidade Visual da Campanha</h3>
+                <img src="AQUI_VAI_O_LINK_DA_IMAGEM_DA_PALETA" alt="Paleta de Cores" style="max-width: 100%; border-radius: 8px; margin-top: 10px;">
             </div>
+
+            <h3>Carrossel Manifesto (Teaser)</h3>
+            <div class="gallery">
+                <div class="piece-card">
+                    <img src="AQUI_VAI_O_LINK_DA_IMAGEM_2" alt="Teaser 1">
+                    <div class="piece-info">
+                        <h4>Card 1 - A Pergunta</h4>
+                        <p><strong>PESO:</strong> <span class="peso-pill p-shared">Shared</span><br>
+                        <strong>Formato:</strong> Feed 1080x1080<br>
+                        <strong>Fase:</strong> Expectativa<br>
+                        <strong>KPI:</strong> Apoio (Engajamento)</p>
+                    </div>
+                </div>
+                <div class="piece-card">
+                    <img src="AQUI_VAI_O_LINK_DA_IMAGEM_3" alt="Teaser 2">
+                    <div class="piece-info">
+                        <h4>Card 2 - Os Sonhos</h4>
+                        <p><strong>PESO:</strong> <span class="peso-pill p-shared">Shared</span><br>
+                        <strong>Formato:</strong> Feed 1080x1080<br>
+                        <strong>Fase:</strong> Expectativa<br>
+                        <strong>KPI:</strong> Apoio (Engajamento)</p>
+                    </div>
+                </div>
+                <div class="piece-card">
+                    <img src="AQUI_VAI_O_LINK_DA_IMAGEM_9" alt="Lançamento">
+                    <div class="piece-info">
+                        <h4>Post Principal - Seu Futuro</h4>
+                        <p><strong>PESO:</strong> <span class="peso-pill p-paid">Paid</span> <span class="peso-pill p-shared">Shared</span><br>
+                        <strong>Formato:</strong> Feed/Anúncio Meta<br>
+                        <strong>Fase:</strong> Lançamento<br>
+                        <strong>KPI:</strong> Apoio (Alcance)</p>
+                    </div>
+                </div>
+                <div class="piece-card">
+                    <img src="AQUI_VAI_O_LINK_DA_IMAGEM_10" alt="Banner 1">
+                    <div class="piece-info">
+                        <h4>Banner do Site</h4>
+                        <p><strong>PESO:</strong> <span class="peso-pill p-owned">Owned</span><br>
+                        <strong>Formato:</strong> Banner Web<br>
+                        <strong>Fase:</strong> Lançamento<br>
+                        <strong>KPI:</strong> Apoio (Cliques)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 3: KPIs E METODOLOGIA (ITEM 6)         -->
+        <!-- ========================================== -->
+        <div id="kpis" class="tab-content">
+            <h2>Objetivo de Marca e KPI Principal</h2>
             <div class="card">
-                <h3>Base e Fontes</h3>
-                <p style="font-size: 13px;">
-                    Base: Entregas 01 e 02; Parte 3 corrigida (Luana); Parte 2 revisada (Emilly, última versão).<br><br>
-                    Apresentação monocromática para leitura acadêmica; a identidade visual da campanha permanece definida no planejamento.
-                </p>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr><th>Fase</th><th>Objetivo de Marca</th><th>KPI Principal</th><th>Quadrante PESO</th><th>Frequência</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Campanha completa</strong><br>Dez a Fev</td>
+                                <td>Fortalecer a associação espontânea da UniAmérica ao aprendizado por projetos.</td>
+                                <td>Variação da associação espontânea da UniAmérica ao aprendizado por projetos (pré e pós-campanha).</td>
+                                <td>
+                                    <span class="peso-pill p-paid">Paid</span>
+                                    <span class="peso-pill p-earned">Earned</span>
+                                    <span class="peso-pill p-shared">Shared</span>
+                                    <span class="peso-pill p-owned">Owned</span>
+                                </td>
+                                <td>KPI: pré-campanha e após o reforço.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <h2>Metodologia de Cálculo</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <p style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Pergunta de pesquisa:</p>
+                    <p style="font-size: 13px; font-style: italic; margin-bottom: 15px;">"Quando você pensa em uma aula da UniAmérica, o que imagina que o aluno faz?"</p>
+                    <p style="font-size: 13px; margin-bottom: 15px;"><strong>Critério de classificação:</strong> Consideram-se associações positivas apenas as respostas que mencionarem o desenvolvimento de Projetos Integradores ou a investigação e testagem de soluções para problemas reais. Menções genéricas à "prática" não são contabilizadas isoladamente, e respostas "não sei" ou sem associação permanecem no denominador.</p>
+                </div>
+                <div class="card">
+                    <div class="alert">
+                        <b>Fórmula da Variação do KPI (p.p.)</b>
+                        Variação = Associação Espontânea Final (%) - Associação Espontânea Inicial (%)
+                    </div>
+                    <p style="font-size: 13px; margin-top: 10px; color: var(--cinza-texto);">
+                        Onde: Associação Espontânea (%) = (Respostas Positivas ÷ Total de Estudantes Pareados) × 100. Resultados restritos ao grupo pesquisado; sem generalização para a região.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 4: PAINEL DE MONITORAMENTO (ITEM 7)    -->
+        <!-- ========================================== -->
+        <div id="painel" class="tab-content">
+            <h2>Painel de Monitoramento (Item 7)</h2>
+            <p class="sub">Estrutura de acompanhamento contínuo da campanha, diferenciando o KPI principal de marca das métricas operacionais de apoio por fase.</p>
+            
+            <div class="card">
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Indicador</th>
+                                <th>Categoria</th>
+                                <th>Linha de Base</th>
+                                <th>Direção dos Resultados</th>
+                                <th>Fonte dos Dados</th>
+                                <th>Frequência</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Variação da associação espontânea ao aprendizado por projetos (p.p.)</td>
+                                <td><strong>KPI PRINCIPAL</strong><br>Campanha completa</td>
+                                <td>Percentual obtido na pesquisa aberta inicial (antes da fase de Expectativa).</td>
+                                <td>Crescimento (variação positiva em p.p. entre pré e pós-campanha).</td>
+                                <td>Pesquisa aberta pareada (código anônimo nas duas escolas).</td>
+                                <td>Pré-campanha e Pós-campanha (após Reforço).</td>
+                            </tr>
+                            <tr>
+                                <td>Alcance, frequência e visualizações completas do teaser</td>
+                                <td><strong>Métrica de Apoio</strong><br>Expectativa (Paid / Shared)</td>
+                                <td>Início do histórico de veiculação da campanha (zero antes da ativação).</td>
+                                <td>Estabilidade e expansão gradual dentro da segmentação escolar.</td>
+                                <td>Meta Ads e TikTok Ads.</td>
+                                <td>Semanal.</td>
+                            </tr>
+                            <tr>
+                                <td>Acessos via QR Code</td>
+                                <td><strong>Métrica de Apoio</strong><br>Expectativa (Shared)</td>
+                                <td>Contagem inicial a partir da instalação das peças físicas nas escolas.</td>
+                                <td>Crescimento contínuo ao longo das semanas de exposição.</td>
+                                <td>Relatórios de links rastreados (UTM / encurtador).</td>
+                                <td>Semanal.</td>
+                            </tr>
+                            <tr>
+                                <td>Menções à metodologia, comentários qualificados, compartilhamentos e salvamentos</td>
+                                <td><strong>Métrica de Apoio</strong><br>Lançamento (Paid / Shared / Owned)</td>
+                                <td>Histórico orgânico e de interações registrado antes da publicação do manifesto.</td>
+                                <td>Crescimento na proporção de interações que citam projetos ou prática real.</td>
+                                <td>Instagram Insights, TikTok Insights e relatórios de anúncios.</td>
+                                <td>Semanal (mídia) e Quinzenal (interações).</td>
+                            </tr>
+                            <tr>
+                                <td>Participantes únicos, taxa de conclusão do desafio e tempo de permanência</td>
+                                <td><strong>Métrica de Apoio</strong><br>Sustentação (Owned / Shared)</td>
+                                <td>Registro zero (início das ativações presenciais nas escolas participantes).</td>
+                                <td>Manutenção e engajamento ativo durante os dias de visitação.</td>
+                                <td>Fichas de campo da equipe de ativação.</td>
+                                <td>Diária (nos 4 dias de visita) e consolidação semanal.</td>
+                            </tr>
+                            <tr>
+                                <td>Depoimentos espontâneos e matérias editoriais regionais</td>
+                                <td><strong>Métrica de Apoio</strong><br>Sustentação (Earned / Shared)</td>
+                                <td>Clipping e registros espontâneos anteriores ao início da campanha.</td>
+                                <td>Crescimento de relatos espontâneos e cobertura jornalística positiva.</td>
+                                <td>Clipping de imprensa e registros audiovisuais de campo.</td>
+                                <td>Semanal.</td>
+                            </tr>
+                            <tr>
+                                <td>Acessos ao site, visitas à página de Projetos Integradores, tempo na página e buscas orgânicas</td>
+                                <td><strong>Métrica de Apoio</strong><br>Reforço (Owned / Earned)</td>
+                                <td>Média histórica registrada no período imediatamente anterior à campanha.</td>
+                                <td>Crescimento no tráfego qualificado e nas buscas diretas pela instituição.</td>
+                                <td>Google Analytics e Google Search Console.</td>
+                                <td>Semanal.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 5: REGRAS DE DECISÃO (ITEM 8)          -->
+        <!-- ========================================== -->
+        <div id="regras" class="tab-content">
+            <h2>Regras de Decisão e Gatilhos de Ajuste (Item 8)</h2>
+            <p class="sub">Regras que orientam a tomada de decisão tática da equipe durante a execução da campanha, sem depender de metas numéricas prévias.</p>
+            
+            <div class="card">
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Regra / Fase</th>
+                                <th>Gatilho</th>
+                                <th>Evidência</th>
+                                <th>Ação Corretiva / Tática</th>
+                                <th>Responsável</th>
+                                <th>Prazo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>01. Retenção do Teaser</strong><br>(Expectativa)</td>
+                                <td>Queda recorrente nas visualizações completas dos vídeos iniciais.</td>
+                                <td>Relatórios do Meta Ads e TikTok Ads apontando abandono nos primeiros segundos.</td>
+                                <td>Ajustar os 3 primeiros segundos do criativo (gancho visual/textual), reforçando a pergunta "O que você quer provar?".</td>
+                                <td>Equipe de Criação e Mídia Paga</td>
+                                <td>Até 48 horas após a leitura semanal.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>02. Conversão de QR Codes</strong><br>(Expectativa)</td>
+                                <td>Baixo volume de acessos registrados nos links rastreados das peças impressas.</td>
+                                <td>Relatórios de rastreamento de links em comparação com o fluxo escolar observado.</td>
+                                <td>Reposicionar as peças para áreas de maior permanência (pátios/ cantinas) e tornar a chamada para ação mais direta.</td>
+                                <td>Equipe de Produção e Campo</td>
+                                <td>Até 3 dias úteis.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>03. Qualidade das Interações</strong><br>(Lançamento)</td>
+                                <td>Comentários e compartilhamentos superficiais, sem menção à metodologia ativa.</td>
+                                <td>Análise qualitativa no Instagram Insights e TikTok Insights.</td>
+                                <td>Publicar conteúdos de desdobramento (carrosséis/Reels) mostrando exemplos reais de Projetos Integradores em andamento.</td>
+                                <td>Equipe de Conteúdo e Social Media</td>
+                                <td>Na semana subsequente à publicação.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>04. Conclusão no Estande</strong><br>(Sustentação)</td>
+                                <td>Estudantes iniciam o desafio presencial, mas desistem antes da conclusão.</td>
+                                <td>Fichas de campo indicando tempo curto de permanência ou etapas incompletas.</td>
+                                <td>Simplificar a orientação inicial dos monitores e reduzir o tempo de execução da dinâmica sem perder o caráter prático.</td>
+                                <td>Coordenação de Ativação Presencial</td>
+                                <td>Imediato (entre um dia de visita e outro).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>05. Repercussão Espontânea</strong><br>(Sustentação)</td>
+                                <td>Ausência de matérias regionais ou depoimentos compartilhados após as visitas.</td>
+                                <td>Monitoramento de clipping de imprensa e menções nos Stories.</td>
+                                <td>Enviar release atualizado com fotos e relatos reais dos estudantes participantes para veículos locais e perfis estudantis.</td>
+                                <td>Assessoria / Relações Públicas</td>
+                                <td>Até 72 horas após as visitas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>06. Permanência no Site</strong><br>(Reforço)</td>
+                                <td>Aumento de acessos ao site com baixo tempo de permanência na página de Projetos Integradores.</td>
+                                <td>Relatórios de navegação e comportamento no Google Analytics.</td>
+                                <td>Reorganizar a hierarquia da página, destacando vídeos curtos e depoimentos de alunos logo na primeira dobra.</td>
+                                <td>Equipe de Conteúdo Digital / Web</td>
+                                <td>Até 5 dias úteis após o diagnóstico.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ABA 6: IA E FONTES                         -->
+        <!-- ========================================== -->
+        <div id="fontes" class="tab-content">
+            <h2>Declaração Completa de Uso de Inteligência Artificial</h2>
+            <div class="card">
+                <h3>Ferramentas Utilizadas</h3>
+                <ul style="font-size: 13px; margin-left: 20px; margin-bottom: 15px;">
+                    <li><strong>ChatGPT (OpenAI):</strong> Apoio na revisão textual, estruturação de tabelas e conferência de clareza.</li>
+                    <li><strong>Gemini (Google):</strong> Apoio no agrupamento lógico das métricas por fase e quadrante PESO, formalização do painel de monitoramento, estruturação das regras de decisão e auditoria de coerência entre as entregas.</li>
+                </ul>
+
+                <h3>Prompts Efetivamente Utilizados pelo Grupo</h3>
+                <ul style="font-size: 13px; margin-left: 20px; margin-bottom: 15px;">
+                    <li>"Revise a tabela de KPIs e métricas de apoio para garantir que exista apenas um objetivo de marca e um KPI principal, sem metas numéricas ou benchmarks."</li>
+                    <li>"Organize as métricas de acompanhamento da campanha de acordo com as quatro fases (Expectativa, Lançamento, Sustentação e Reforço) e os quadrantes do modelo PESO."</li>
+                    <li>"Estruture a fórmula de cálculo da variação em pontos percentuais para uma pesquisa pareada com pergunta aberta e código anônimo."</li>
+                    <li>"Verifique a coerência conceitual entre o fio condutor 'O que você quer provar?', a metodologia de Projetos Integradores da UniAmérica e os indicadores escolhidos."</li>
+                    <li>"Elabore a estrutura de painel de monitoramento e regras de decisão (gatilho, evidência, ação, responsável e prazo) sem inventar dados quantitativos."</li>
+                </ul>
+
+                <h3>Divisão entre Apoio Técnico da IA e Decisões do Grupo</h3>
+                <p style="font-size: 13px; margin-bottom: 10px;"><strong>Escopo da Inteligência Artificial:</strong> Revisão gramatical, padronização terminológica, organização visual das matrizes (Item 6, Item 7 e Item 8) e verificação de ausência de metas numéricas ou contradições internas.</p>
+                <p style="font-size: 13px; margin-bottom: 15px;"><strong>Decisões Exclusivas do Grupo:</strong> Definição do objetivo único de construção de marca; escolha do KPI de associação espontânea; elaboração da pergunta aberta da pesquisa; definição dos critérios de validação das respostas positivas; delimitação do público nas duas escolas participantes; seleção das métricas de apoio por canal; e definição dos gatilhos, responsáveis e prazos das regras de decisão.</p>
+            </div>
+
+            <h2>Fontes e Referências</h2>
+            <div class="card">
+                <h3>Documentos Internos do Projeto</h3>
+                <ul style="font-size: 13px; margin-left: 20px; margin-bottom: 15px;">
+                    <li>Entrega 01 — Diagnóstico, Posicionamento e Conceito Criativo (“O que você quer provar?”). Grupo de Planejamento de Comunicação — UniAmérica Descomplica, 2026.</li>
+                    <li>Entrega 02 — Plano de Mídia, Fases da Campanha e Estratégia de Canais (Modelo PESO). Grupo de Planejamento de Comunicação — UniAmérica Descomplica, 2026.</li>
+                    <li>Entrega 03 (Partes 1 e 2) — Metodologia de Avaliação, Justificativas e Desdobramento PESO. Grupo de Planejamento de Comunicação — UniAmérica Descomplica, 2026.</li>
+                </ul>
+
+                <h3>Referências Institucionais e Metodológicas</h3>
+                <ul style="font-size: 13px; margin-left: 20px;">
+                    <li>CENTRO UNIVERSITÁRIO UNIÃO DAS AMÉRICAS DESCOMPLICA (UniAmérica). Diretrizes Pedagógicas e Estrutura Curricular dos Projetos Integradores (Aprendizagem Baseada em Projetos). Foz do Iguaçu, PR.</li>
+                    <li>DIETRICH, Gini. Spin Sucks: Communication and Reputation Management in the Digital Age. Indianapolis: Que Publishing, 2014. (Referência metodológica para a integração de mídia Paid, Earned, Shared e Owned — Modelo PESO).</li>
+                </ul>
             </div>
         </div>
 
         <footer>
-            <p><strong>Painel de Monitoramento UniAmérica Descomplica</strong></p>
-            <p>Documento 100% alinhado à Entrega 03. Dados fictícios removidos.</p>
+            <p><strong>Painel de Campanha UniAmérica Descomplica</strong></p>
+            <p>Projeto 4 - Media Labs | Entrega Final Integrada</p>
         </footer>
     </main>
 
+    <!-- SCRIPT DAS ABAS -->
+    <script>
+        function openTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
 </body>
 </html>
